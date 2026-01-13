@@ -12,9 +12,21 @@ export const LoginPage = ({mode, setMode}:LoginPageProps) => {
     const [password, setPassword] = useState<string>('');
     const [confirmPassword, setConfirmPassword] = useState<string>('');
 
-    function onSubmitLogin(){
+    const onSubmitLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: username, // Assuming username is an email
+            password: password,
+        });
 
-    }
+        if (error) {
+            alert(error.message);
+        } else {
+            dispatch(setCredentials(data.user));
+            // Redirect to Dashboard here
+        }
+    };
     function onSubmitRegister(){
 
     }
